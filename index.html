@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仰韶之星工作室</title>
+    <style>
+        :root {
+            --nav-height: 70px;
+            --card-width: 520px;
+            --card-height: 56px;
+            --border-radius: 16px;
+            --red-title: #d43030;
+            --overlay-opacity: 0.55;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            background-color: #ffffff;
+        }
+
+        .bg-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url('./peij.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #e8e4df;
+            flex-shrink: 0;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, var(--overlay-opacity));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+        }
+
+        .navbar-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 3;
+        }
+
+        .brand-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-icon-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            font-size: 36px;
+            color: #d43030;
+        }
+
+        .brand-title {
+            font-size: clamp(28px, 8vw, 48px);
+            font-weight: 900;
+            color: #d43030;
+            letter-spacing: 2px;
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(212, 48, 48, 0.2);
+            user-select: none;
+            transition: text-shadow 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .brand-title:hover {
+            text-shadow: 0 4px 18px rgba(212, 48, 48, 0.35);
+        }
+
+        .website-link {
+            font-size: 16px;
+            color: rgba(80, 80, 80, 0.8);
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            text-align: center;
+            user-select: none;
+            padding: 0 8px;
+            word-break: break-all;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            width: var(--card-width);
+            max-width: 92vw;
+            height: var(--card-height);
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease, transform 0.2s ease;
+        }
+
+        .option-card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .option-divider {
+            width: 1px;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        .option-item {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.25s ease, background-color 0.25s ease;
+            position: relative;
+            user-select: none;
+            letter-spacing: 1px;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .option-item:hover {
+            color: #333;
+            background-color: rgba(0, 0, 0, 0.025);
+        }
+
+        .option-item:active {
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: scale(0.97);
+            transition: transform 0.1s ease;
+        }
+
+        .white-section {
+            width: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 24px;
+            gap: 24px;
+        }
+
+        .section-block {
+            width: 100%;
+            max-width: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #333;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            border-left: 4px solid #d43030;
+            padding-left: 12px;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+
+        .vertical-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 150px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .vertical-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .vertical-btn-img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            display: block;
+            background: rgba(0,0,0,0.03);
+        }
+
+        .vertical-btn-text {
+            width: 100%;
+            padding: 14px 10px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .vertical-btn .btn-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #444;
+            letter-spacing: 0.8px;
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --nav-height: 56px;
+                --card-width: 88vw;
+                --card-height: 50px;
+                --border-radius: 14px;
+            }
+
+            .navbar-area {
+                padding: 0 20px;
+            }
+
+            .brand-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 16px;
+                padding: 8px;
+            }
+
+            .brand-icon-placeholder {
+                width: 60px;
+                height: 60px;
+                border-radius: 16px;
+                font-size: 28px;
+            }
+
+            .website-link {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .option-item {
+                font-size: 16px;
+                letter-spacing: 0.5px;
+            }
+
+            .option-divider {
+                height: 22px;
+            }
+
+            .section-title {
+                font-size: 19px;
+            }
+
+            .vertical-btn {
+                width: 130px;
+            }
+
+            .vertical-btn-img {
+                height: 95px;
+            }
+
+            .vertical-btn .btn-label {
+                font-size: 14px;
+            }
+
+            .button-row {
+                gap: 14px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .website-link {
+                font-size: 13px;
+            }
+
+            .option-item {
+                font-size: 14px;
+            }
+
+            :root {
+                --card-height: 44px;
+                --border-radius: 12px;
+            }
+
+            .option-divider {
+                height: 18px;
+            }
+
+            .vertical-btn {
+                width: 115px;
+            }
+
+            .vertical-btn-img {
+                height: 80px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-area { animation: fadeInUp 0.6s ease forwards; }
+        .website-link { animation: fadeInUp 0.6s ease 0.08s forwards; animation-fill-mode: both; }
+        .option-card { animation: fadeInUp 0.6s ease 0.15s forwards; animation-fill-mode: both; }
+        .section-block { animation: fadeInUp 0.6s ease 0.2s forwards; animation-fill-mode: both; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-section">
+        <div class="overlay" aria-hidden="true"></div>
+
+        <nav class="navbar-area"></nav>
+
+        <div class="bg-content">
+            <div class="brand-area">
+                <img src="./yslogo.png" alt="Logo图标" class="brand-icon" loading="eager"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="brand-icon-placeholder" style="display: none;" aria-hidden="true">🏷</div>
+                <h1 class="brand-title">仰韶之星工作室</h1>
+            </div>
+
+            <div class="website-link">3145</div>
+
+            <div class="option-card" role="group" aria-label="快捷入口">
+                <a href="https://qm.qq.com/q/kdI7BSP01q" target="_blank" class="option-item" title="加入交流群">交流群</a>
+                <span class="option-divider" aria-hidden="true"></span>
+                <a href="https://afdian.com/a/supoaidou6sy" target="_blank" class="option-item" title="支持爱发电">爱发电</a>
+                <span class="option-divider" aria-hidden="true"></span>
+                <a href="https://b23.tv/YXfT3dB" target="_blank" class="option-item" title="访问B站空间">b站</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="white-section">
+
+        <div class="section-block">
+            <div class="section-title">桥梁区</div>
+            <div class="button-row">
+                <a href="https://www.ifdian.net/item/31c3c44a84e911f095bb5254001e7c00" target="_blank" class="vertical-btn">
+                    <img src="./txql.png" alt="T形桥梁" class="vertical-btn-img" loading="lazy"
+                         onerror="this.style.background='#f0f0f0'; this.style.objectFit='contain'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22110%22%3E%3Crect width=%22150%22 height=%22110%22 fill=%22%23f5f5f5%22/%3E%3Ctext x=%2275%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2216%22%3ET形桥梁%3C/text%3E%3C/svg%3E';">
+                    <div class="vertical-btn-text">
+                        <span class="btn-label">T形桥梁</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title">车厢区</div>
+            <div class="button-row">
+                <a href="https://www.ifdian.net/item/d640f1acc2d111f086f15254001e7c00" target="_blank" class="vertical-btn">
+                    <img src="./25g.png" alt="25g" class="vertical-btn-img" loading="lazy"
+                         onerror="this.style.background='#f0f0f0'; this.style.objectFit='contain'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22110%22%3E%3Crect width=%22150%22 height=%22110%22 fill=%22%23f5f5f5%22/%3E%3Ctext x=%2275%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2216%22%3E25g%3C/text%3E%3C/svg%3E';">
+                    <div class="vertical-btn-text">
+                        <span class="btn-label">25g</span>
+                    </div>
+                </a>
+                <a href="https://www.ifdian.net/item/3c1e9baaf3b511f0883d5254001e7c00" target="_blank" class="vertical-btn">
+                    <img src="./c64k.png" alt="货车" class="vertical-btn-img" loading="lazy"
+                         onerror="this.style.background='#f0f0f0'; this.style.objectFit='contain'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22110%22%3E%3Crect width=%22150%22 height=%22110%22 fill=%22%23f5f5f5%22/%3E%3Ctext x=%2275%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2216%22%3E货车%3C/text%3E%3C/svg%3E';">
+                    <div class="vertical-btn-text">
+                        <span class="btn-label">货车</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-title">车头区</div>
+            <div class="button-row">
+                <a href="https://b23.tv/M4WUuCe" target="_blank" class="vertical-btn">
+                    <img src="./hxd1c.png" alt="和谐点1C" class="vertical-btn-img" loading="lazy"
+                         onerror="this.style.background='#f0f0f0'; this.style.objectFit='contain'; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22110%22%3E%3Crect width=%22150%22 height=%22110%22 fill=%22%23f5f5f5%22/%3E%3Ctext x=%2275%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2216%22%3E和谐点1C%3C/text%3E%3C/svg%3E';">
+                    <div class="vertical-btn-text">
+                        <span class="btn-label">和谐点1C</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
